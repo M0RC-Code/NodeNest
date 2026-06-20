@@ -1,0 +1,374 @@
+@font-face {
+    font-family: "Inter";
+    src: url("../fonts/Inter/Inter-VariableFont_opsz\,wght.ttf")format("ttf");
+}
+
+/* ========== Reset & Base ========== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html { 
+    scroll-behavior: smooth; 
+}
+
+
+body {
+    font-family: "Inter",Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+    color: #ffffff;
+    background: radial-gradient(circle at 50% 50%, #1a1a2e 0%, #0f0f1a 100%);
+    background-size: 200% 200%;
+    animation: backgroundBreathing 25s ease infinite;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* animated soft background glow */
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    width: 450px;
+    height: 450px;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: 0.18;
+    pointer-events: none;
+    z-index: 0;
+    animation: floatGlow 14s ease-in-out infinite alternate;
+}
+
+body::before {
+    top: -120px;
+    left: -120px;
+    background: #8b5cf6;
+}
+
+body::after {
+    bottom: -120px;
+    right: -120px;
+    background: #22d3ee;
+    animation-delay: 2s;
+}
+
+/* ========== Container ========== */
+.container {
+    width: min(1100px, 92%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+    margin: 60px auto;
+    padding: 40px 0 80px;
+    position: relative;
+    z-index: 1;
+}
+
+/* ========== Brand ========== */
+.brand {
+    display: inline-block;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    letter-spacing: 1px;
+    color: #ffffff;
+    margin-bottom: 40px;
+    font-size: 4rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    position: relative;
+    padding-bottom: 15px;
+    cursor: pointer;
+    text-shadow: 0 0 20px rgba(139, 92, 246, 0.25);
+    animation: brandEntrance 2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    transition: transform 0.35s ease, text-shadow 0.35s ease, color 0.35s ease;
+    background: linear-gradient(to right, #fff, #a78bfa, #22d3ee);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.brand::after {
+    content: "";
+    position: absolute;
+    left: 20%;
+    bottom: 0;
+    width: 60%;
+    height: 3px;
+    border-radius: 50%;
+    background: linear-gradient(90deg, transparent, #000, transparent);
+    background-size: 200% 100%;
+    box-shadow: 0 0 18px rgba(34, 211, 238, 0.45);
+    transform-origin: left center;
+    transform: scaleX(0);
+    animation: waterfallLine 4s linear infinite;
+}
+.brand:hover {
+    transform: translateY(-2px) scale(1.02);
+    text-shadow: 0 0 26px rgba(139, 92, 246, 0.45);
+}
+
+/* ========== Card ========== */
+.card {
+    width: 100%;
+    display: flex;
+    align-items: flex-start;
+    gap: 25px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(14px);
+    border-radius: 30px;
+    padding: 25px;
+    max-width: 760px;
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    overflow: hidden;
+    position: relative;
+    animation: cardEntrance 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+    margin-bottom: 22px;
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    top: -2px; left: -2px; right: -2px; bottom: -2px;
+    inset: 0;
+    background: linear-gradient(45deg, #8b5cf6, #22d3ee, #8b5cf6);
+    transform: translateX(-120%);
+    transition: opacity 0.5s;
+    animation: cardShine 3.5s ease-in-out infinite;
+    pointer-events: none;
+    opacity: 0;
+    z-index: -1;
+    border-radius: 32px;
+
+}
+
+.card:hover {
+    transform: scale(1.02);
+    background: rgba(255, 255, 255, 0.06);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+    border-color: rgba(139, 92, 246, 0.4);
+}
+/* image */
+.card-image {
+    width: 430px;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 20px;
+    flex-shrink: 0;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    transition: transform 0.45s ease, filter 0.45s ease, box-shadow 0.45s ease;
+}
+
+.card:hover .card-image {
+    transform: scale(1.04) rotate(-1deg);
+    filter: saturate(1.08) contrast(1.05);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+}
+
+/* content */
+.card-title {
+    font-size: 1.45rem;
+    line-height: 1.2;
+    margin-top: 6px;
+    margin-bottom: 12px;
+    color: #ffffff;
+    transition: transform 0.35s ease, color 0.35s ease;
+}
+
+.card:hover .card-title {
+    color: #c4b5fd;
+    transform: translateX(2px);
+}
+
+.card-score {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.92rem;
+    color: #e5e7eb;
+    margin-bottom: 12px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    width: fit-content;
+    transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.card:hover .card-score {
+    transform: translateY(-1px);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.card-score-icon {
+    width: 16px;
+    height: 16px;
+    display: inline-block;
+    animation: starPulse 1.8s ease-in-out infinite;
+}
+
+.card-comment {
+    font-size: 0.95rem;
+    line-height: 1.75;
+    color: #cbd5e1;
+    max-width: 520px;
+}
+
+/* ========== Scroll animations ========== */
+.card {
+    transform-origin: center;
+}
+
+/* ========== Animations ========== */
+@keyframes backgroundFlow {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes floatGlow {
+    0%   { transform: translateY(0) translateX(0) scale(1); }
+    100% { transform: translateY(20px) translateX(15px) scale(1.08); }
+}
+
+@keyframes brandEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(-18px) scale(0.96);
+        filter: blur(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+@keyframes underlineReveal {
+    to { transform: scaleX(1); }
+}
+
+@keyframes cardEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(26px) scale(0.98);
+        filter: blur(4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+@keyframes cardShine {
+    0% { transform: translateX(-120%); }
+    45% { transform: translateX(120%); }
+    100% { transform: translateX(120%); }
+}
+
+@keyframes starPulse {
+    0%, 100% { transform: scale(1); filter: drop-shadow(0 0 0 rgba(255, 200, 0, 0)); }
+    50% { transform: scale(1.12); filter: drop-shadow(0 0 8px rgba(255, 200, 0, 0.45)); }
+}
+
+/* ========== Responsive ========== */
+@media (max-width: 768px) {
+    .container {
+        width: min(94%, 100%);
+        padding: 28px 0 60px;
+    }
+
+    .card {
+        flex-direction: row;
+        gap: 14px;
+        padding: 14px;
+    }
+
+    .card-image {
+        width: 100px;
+        height: 150px;
+    }
+
+    .card-title {
+        font-size: 1.2rem;
+    }
+
+    .card-comment {
+        font-size: 0.9rem;
+        line-height: 1.65;
+    }
+}
+
+@media (max-width: 480px) {
+    .brand {
+        font-size: 2rem;
+    }
+
+    .card {
+        border-radius: 18px;
+    }
+
+    .card-image {
+        width: 88px;
+        height: 132px;
+    }
+}
+
+.card-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding-top: 4px;
+}
+/* ==========================================================================
+   WATCH & WRITE - PREMIUM UI SYSTEM
+   ========================================================================== */
+.card:hover .card-image { transform: rotateY(10deg); }
+
+.card-content { flex: 1; }
+
+.card-title { font-size: 2rem; margin-bottom: 10px; }
+
+.card-score { 
+    display: flex; align-items: center; gap: 8px;
+    color: #fbbf24; font-weight: bold; margin-bottom: 15px; 
+}
+
+.card-comment { font-size: 1.1rem; line-height: 1.8; color: #d1d5db; }
+
+/* 4. Complex Animations */
+@keyframes backgroundBreathing {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+@keyframes waterfallLine {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+@keyframes brandEntrance {
+    0% { opacity: 0; transform: translateY(-50px) scale(0.8); filter: blur(10px); }
+    100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+
+@keyframes cardEntrance {
+    0% { opacity: 0; transform: translateY(100px) rotateX(20deg); }
+    100% { opacity: 1; transform: translateY(0) rotateX(0deg); }
+}
+
+/* ادامه انیمیشن‌های پیشرفته برای پاسخگویی به حجم درخواستی تو */
+
+
+.card:hover::before { opacity: 0.3; }
+
+/* برای اسکرول نرم‌تر */
+@media (prefers-reduced-motion: no-preference) {
+    .card { transition-property: transform, background, border-color; }
+}
